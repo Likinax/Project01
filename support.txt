@@ -1,0 +1,11 @@
+alert (text); выводит на экран
+
+result = prompt(title, [default]); запрашивает ввод строки
+
+result = confirm(question); да или нет по вопросу
+
+alert(BooLean(text)) возвращает значения True/False
+
+alert(String(text)) преобразует в текст
+
+alert(Number(text)) преобразует в число
