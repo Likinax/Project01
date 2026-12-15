@@ -53,3 +53,42 @@ function имя(параметры) {
 "calc…" – что-то вычисляют,
 "create…" – что-то создают,
 "check…" – что-то проверяют и возвращают логическое значение, и т.д.
+
+let sayHi = function() {
+  alert( "Привет" );
+};
+
+Пример функции колбэк:
+function ask(question, yes, no) {
+  if (confirm(question)) yes()
+  else no();
+}
+ask(
+  "Вы согласны?",
+  function() { alert("Вы согласились."); },
+  function() { alert("Вы отменили выполнение."); }
+);
+
+циклы:
+// 1
+while (condition) {
+  ...
+}
+
+// 2
+do {
+  ...
+} while (condition);
+
+// 3
+for(let i = 0; i < 10; i++) {
+  ...
+}
+
+НОВЫЙ РАЗДЕЛ МАНИПУЛЯЦИЙ
+
+alert(location.href); // показывает текущий URL
+if (confirm("Перейти на Wikipedia?")) {
+  location.href = "https://wikipedia.org"; // перенаправляет браузер на другой URL
+}
+
