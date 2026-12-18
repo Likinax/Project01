@@ -13,9 +13,9 @@
             padding: 0 20px 20px 20px;
             border: 5px solid #100f21;
             }
-            #square {
-            width: 50px;
-            height: 50px;
+            #rocket {
+            width: 60px;
+            height: 25px;
             background-color: #a1bdb8;
             border-radius: 8px;
             position: absolute;
@@ -26,22 +26,9 @@
         </style>
     </head>
     <body>
-        <div id="square"> </div>
+        <div id="rocket"> </div>
 
-        <script> 
-        const square = document.getElementById("square");
-        let posX = 0;
-        let speed = 4;
-
-        function animate (){
-            posX += speed
-            if (posX + 50 > window.innerWidth || posX < 0){
-                speed = -speed;
-            }
-            square.style.transform = `translateX(${posX}px)`;
-            requestAnimationFrame(animate);
-        }
-        animate();
+        <script src="test.js">
         </script>
     </body>
 </html>
