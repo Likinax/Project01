@@ -1,6 +1,13 @@
-'use strict';
+const square = document.getElementById("square")
+let posX = 0;
+let speed = 4;
 
-let a = prompt("Первое число?", 1);
-let b = prompt("Второе число?", 2);
-
-alert(+a + +b);
+function animate (){
+    posX += speed
+    if (posX + 50 > window.innerHeight || posX < 0){
+        speed = -speed;
+    }
+    square.style.transform = 'translateX(${posX}px)';
+    requestAnimationFrame(animate);
+}
+animate();
