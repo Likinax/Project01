@@ -3,7 +3,7 @@
  let RocketMass = 100;
  let FuelMass = 150;
  const burnRate = 30;
- const exhaustSpeed = 400;
+ let exhaustSpeed = 400;
  const scale = 0.2;
 
 let posX = 0;
