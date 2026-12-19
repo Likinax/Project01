@@ -1,15 +1,22 @@
+const rocket = document.getElementById("rocket");
 
- const rocket = document.getElementById("rocket");
- let RocketMass = 100;
- let FuelMass = 150;
- const burnRate = 30;
- let exhaustSpeed = 400;
- const scale = 0.2;
+const startBtn = document.getElementById("start-btn");
+const resetBtn= document.getElementById("reset-btn");
+
+const rocketInput = document.getElementById("RocketMass");
+const fuelInput = document.getElementById("FuelMass");
+const speedInput = document.getElementById("exhaustSpeed")
+const scale = 0.2;
+
+const burnRate = 30;
+let RocketMass = 100;
+let FuelMass = 150;
+let exhaustSpeed = 400;
 
 let posX = 0;
 let speed = 0;
 let LastTime = null;
-
+let animationId = null
 
 function animate (curTime){
     if (!LastTime) LastTime = curTime;
@@ -28,6 +35,16 @@ function animate (curTime){
     speed *= 0.98;
     posX += speed*dt;
     rocket.style.transform = `translateX(${posX*scale}px)`;
-    requestAnimationFrame(animate);
+    animationId = requestAnimationFrame(animate);
 }
-requestAnimationFrame(animate);
+
+function startSimulation(){
+    cancelAnimationFrame(animationId);
+    RocketMass = Number(rocketInput.value);
+    FuelMass = Number(fuelInput.value);
+    exhaustSpeed = Number(speedInput.value);
+    posX = 0, speed = 0, LastTime = null;
+    rocket.style.transform = "translateX(0px)";
+    animationId = requestAnimationFrame(animate)
+}
+startBtn.addEventListener("click", startSimulation);
