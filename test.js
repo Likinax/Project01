@@ -16,7 +16,7 @@ let exhaustSpeed = 400;
 let posX = 0;
 let speed = 0;
 let LastTime = null;
-let animationId = null
+let animationId = null;
 
 function animate (curTime){
     if (!LastTime) LastTime = curTime;
@@ -45,6 +45,6 @@ function startSimulation(){
     exhaustSpeed = Number(speedInput.value);
     posX = 0, speed = 0, LastTime = null;
     rocket.style.transform = "translateX(0px)";
-    animationId = requestAnimationFrame(animate)
+    animationId = requestAnimationFrame(animate);
 }
 startBtn.addEventListener("click", startSimulation);
