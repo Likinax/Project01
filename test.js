@@ -24,31 +24,50 @@ let animationId = null;
 
 envSelect.addEventListener("change", () => {
     if (envSelect.value === "space") {
-        document.body.style.backgroundColor = "#100f21"; // Космос
+        document.body.style.backgroundColor = "#100f21";
     } else {
-        document.body.style.backgroundColor = "#1e3c58"; // Атмосфера Земли
+        document.body.style.backgroundColor = "#1e3c58";
     }
 });
 
-function animate (curTime){
+function animate(curTime) {
     if (!LastTime) LastTime = curTime;
-    const dt = (curTime - LastTime)/1000;
+    const dt = (curTime - LastTime) / 1000;
     LastTime = curTime;
-    let TotalMass = RocketMass+FuelMass;
-    if (FuelMass > 0){
-        let dm = burnRate*dt;
-        if (dm > FuelMass){
-        dm = FuelMass;
-        }
-        let dv = (dm*exhaustSpeed)/TotalMass;
+
+    let TotalMass = RocketMass + FuelMass;
+
+    if (FuelMass > 0) {
+        let dm = burnRate * dt;
+        if (dm > FuelMass) dm = FuelMass;
+
+        let dv = (dm * exhaustSpeed) / TotalMass;
         speed += dv;
         FuelMass -= dm;
     }
-    speed *= 0.98;
-    posX += speed*dt;
-    rocket.style.transform = `translateX(${posX*scale}px)`;
+    if (envSelect.value === "earth") {
+        const airDrag = 1.2;
+        speed -= speed * airDrag * dt;
+    }
+    posX += speed * dt;
+    rocket.style.transform = `translateX(${posX * scale}px)`;
+    speedDisplay.textContent = speed.toFixed(1);
+    fuelDisplay.textContent = FuelMass.toFixed(1);
+
     animationId = requestAnimationFrame(animate);
 }
+
+
+resetBtn.addEventListener("click", () => {
+    cancelAnimationFrame(animationId);
+    posX = 0;
+    speed = 0;
+    LastTime = null;
+    rocket.style.transform = "translateX(0px)";
+    speedDisplay.textContent = "0.0";
+    fuelDisplay.textContent = fuelInput.value;
+});
+
 
 function startSimulation(){
     cancelAnimationFrame(animationId);
