@@ -30,9 +30,10 @@ let speed2 = 0;
 let LastTime = null;
 let animationId = null;
 
-const rocketStartPx = 200; // left: 200px у #rocket
-const rocketWidthPx = 60;  // width: 60px у #rocket
-const targetStartPx = 550; // left: 550px у #target
+const rocketStartPx = 200;
+const rocketWidthPx = 60;
+const targetStartPx = 550;
+const targetWidthPx = 50;
 
 envSelect.addEventListener("change", () => {
     document.body.style.backgroundColor = envSelect.value === "space" ? "#100f21" : "#1e3c58";
@@ -86,6 +87,33 @@ function animate(curTime) {
 
     animationId = requestAnimationFrame(animate);
 }
+function checkWallCollisions() {
+    const screenWidth = window.innerWidth;
+
+    const rocketLeftPx = rocketStartPx + (posX1 * scale);
+    const rocketRightPx = rocketLeftPx + rocketWidthPx;
+
+    if (rocketLeftPx <= 0) {
+        posX1 = -rocketStartPx / scale;
+        speed1 = -speed1;
+    }
+    else if (rocketRightPx >= screenWidth) {
+        posX1 = (screenWidth - rocketWidthPx - rocketStartPx) / scale;
+        speed1 = -speed1;
+    }
+
+    const targetLeftPx = targetStartPx + (posX2 * scale);
+    const targetRightPx = targetLeftPx + targetWidthPx;
+    if (targetLeftPx <= 0) {
+        posX2 = -targetStartPx / scale;
+        speed2 = -speed2;
+    }
+    else if (targetRightPx >= screenWidth) {
+        posX2 = (screenWidth - targetWidthPx - targetStartPx) / scale;
+        speed2 = -speed2;
+    }
+}
+
 
 function startSimulation() {
     cancelAnimationFrame(animationId);
