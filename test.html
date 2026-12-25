@@ -1,139 +1,218 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <title> Project test </title>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Project test</title>
 
-        <style>
-            
-            body {
-            margin: 0;
-            height: 0 auto;
-            background-color: #100f21;
-            padding: 0 20px 20px 20px;
-            border: 5px solid #100f21;
-            }
-            #rocket {
-            width: 60px;
-            height: 25px;
-            background-color: #a1bdb8;
-            border-radius: 8px;
-            position: absolute;
-            top: 300px;
-            left: 200px;
-            }
-            #target {
-            width: 50px;
-            height: 50px;
-            background-color: #e06c75; 
-            border-radius: 50%;
-            position: absolute;
-            top: 288px;
-            left: 550px;
-            }
-            #panel {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background-color: #2a2e36;
-            padding: 20px;
-            box-sizing: border-box;
-            border: 3px solid #1a1c22;
-            }
-            .inputs-rows {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            color: #e0e6ed;
-            margin-bottom: 15px;
-            }
-            select, input {
-            background-color: #1a1c22;
-            color: #ffffff;
-            border: 1px solid #454c59;
-            border-radius: 6px;
-            padding: 5px 8px;
-            }
-            .button-rows {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            border-radius: 15px;
-            }
-            #telemetry {
-            text-align: center;
-            color: #a1bdb8;
-            font-family: monospace;
-            font-size: 16px;
-            margin-bottom: 15px;
-            }
-            .inputGroop {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            }
-            #start-btn {
-            background-color: #2a2f3a;
-            border-radius: 50px;
-            border: 3px solid #111214;
-            font-size: 20px;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            }
-            #reset-btn {
-            background-color: #2a2f3a;
-            border-radius: 50px;
-            border: 3px solid #111214;
-            font-size: 20px;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            }
-        </style>
-    </head>
-    <body>
+    <style>
+      body {
+        margin: 0;
+        height: 0 auto;
+        background-color: #100f21;
+        padding: 0 20px 20px 20px;
+        border: 5px solid #100f21;
+      }
+      #rocket {
+        width: 60px;
+        height: 25px;
+        background: linear-gradient(
+          180deg,
+          #f1f5f9 0%,
+          #94a3b8 55%,
+          #475569 100%
+        );
+        border-radius: 4px 50% 50% 4px;
+        position: absolute;
+        top: 300px;
+        left: 200px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        z-index: 2;
+      }
 
-        <div id="rocket"> </div>
-        <div id="target"></div>
+      #rocket::before {
+        content: "";
+        position: absolute;
+        left: -2px;
+        top: -6px;
+        width: 14px;
+        height: 37px;
+        background: linear-gradient(90deg, #dc2626, #ef4444);
+        clip-path: polygon(0 0, 100% 18%, 100% 82%, 0 100%, 35% 50%);
+        z-index: -1;
+      }
 
-        <div id = "panel">
-            <div class="inputGroop">
-                <label for="envSelect">Среда:</label>
-                <select id="envSelect">
-                    <option value="space">Космос (вакуум)</option>
-                    <option value="earth">Земля (атмосфера)</option>
-                </select>
-            </div>
-            <div class="inputs-rows">
-                <div class ="inputGroop">
-                    <label for="RocketMass"> Масса ракеты (кг):</label>
-                    <input type="number" id="RocketMass" value="100" min="1">
-                </div>
-                <div class="inputGroop">
-                    <label for="targetMass">Масса мишени (кг):</label>
-                    <input type="number" id="targetMass" value="150" min="1">
-                </div>
+      #rocket::after {
+        content: "";
+        position: absolute;
+        left: -28px;
+        top: 4px;
+        width: 28px;
+        height: 17px;
+        background: radial-gradient(
+          circle at right,
+          #ffffff 10%,
+          #facc15 40%,
+          #f97316 75%,
+          transparent 100%
+        );
+        border-radius: 50% 0 0 50%;
+        opacity: 0;
+        transform-origin: right center;
+        transition: opacity 0.1s ease;
+      }
 
-                <div class ="inputGroop">
-                    <label for="FuelMass"> Масса топлива (кг):</label>
-                    <input type="number" id="FuelMass" value="150" min="0">
-                </div>
+      #rocket.thrusting::after {
+        opacity: 1;
+        animation: flameFlicker 0.08s infinite alternate;
+      }
 
-                <div class="inputGroop">
-                    <label for="exhaustSpeed"> Скорость газа (м/с):</label>
-                    <input type="number" id="exhaustSpeed" value="400" min="1">
-                </div>
-            </div>
-            <div id="telemetry">
-            Скорость: <span id="speedDisplay">0.0</span> м/с | Топливо: <span id="fuelDisplay">150</span> кг
-            </div>
-                <div class="button-rows">
-                    <button id="start-btn"> Запуск </button>
-                    <button id="reset-btn"> Сброс </button>
-                </div>
+      @keyframes flameFlicker {
+        0% {
+          transform: scaleX(0.85) scaleY(0.9);
+        }
+        100% {
+          transform: scaleX(1.2) scaleY(1.1);
+        }
+      }
+
+      #target {
+        width: 50px;
+        height: 50px;
+        background: radial-gradient(
+          circle at 32% 30%,
+          #cbd5e1 0%,
+          #64748b 45%,
+          #1e293b 95%
+        );
+        border-radius: 50%;
+        position: absolute;
+        top: 288px;
+        left: 550px;
+        box-shadow:
+          inset -6px -6px 12px rgba(0, 0, 0, 0.6),
+          0 6px 15px rgba(0, 0, 0, 0.45);
+        z-index: 2;
+      }
+
+      /* Кратеры на астероиде */
+      #target::before {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        top: 12px;
+        left: 14px;
+        border-radius: 50%;
+        background: rgba(15, 23, 42, 0.35);
+        box-shadow:
+          16px 8px 0 -2px rgba(15, 23, 42, 0.3),
+          6px 20px 0 -1px rgba(15, 23, 42, 0.4);
+      }
+
+      #panel {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: #2a2e36;
+        padding: 20px;
+        box-sizing: border-box;
+        border: 3px solid #1a1c22;
+      }
+      .inputs-rows {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        color: #e0e6ed;
+        margin-bottom: 15px;
+      }
+      select,
+      input {
+        background-color: #1a1c22;
+        color: #ffffff;
+        border: 1px solid #454c59;
+        border-radius: 6px;
+        padding: 5px 8px;
+      }
+      .button-rows {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        border-radius: 15px;
+      }
+      #telemetry {
+        text-align: center;
+        color: #a1bdb8;
+        font-family: monospace;
+        font-size: 16px;
+        margin-bottom: 15px;
+      }
+      .inputGroop {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      #start-btn {
+        background-color: #2a2f3a;
+        border-radius: 50px;
+        border: 3px solid #111214;
+        font-size: 20px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      #reset-btn {
+        background-color: #2a2f3a;
+        border-radius: 50px;
+        border: 3px solid #111214;
+        font-size: 20px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="rocket"></div>
+    <div id="target"></div>
+
+    <div id="panel">
+      <div class="inputGroop">
+        <label for="envSelect">Среда:</label>
+        <select id="envSelect">
+          <option value="space">Космос (вакуум)</option>
+          <option value="earth">Земля (атмосфера)</option>
+        </select>
+      </div>
+      <div class="inputs-rows">
+        <div class="inputGroop">
+          <label for="RocketMass"> Масса ракеты (кг):</label>
+          <input type="number" id="RocketMass" value="100" min="1" />
         </div>
-        <script src="test.js"></script>
-    </body>
+        <div class="inputGroop">
+          <label for="targetMass">Масса мишени (кг):</label>
+          <input type="number" id="targetMass" value="150" min="1" />
+        </div>
+
+        <div class="inputGroop">
+          <label for="FuelMass"> Масса топлива (кг):</label>
+          <input type="number" id="FuelMass" value="150" min="0" />
+        </div>
+
+        <div class="inputGroop">
+          <label for="exhaustSpeed"> Скорость газа (м/с):</label>
+          <input type="number" id="exhaustSpeed" value="400" min="1" />
+        </div>
+      </div>
+      <div id="telemetry">
+        Скорость: <span id="speedDisplay">0.0</span> м/с | Топливо:
+        <span id="fuelDisplay">150</span> кг
+      </div>
+      <div class="button-rows">
+        <button id="start-btn">Запуск</button>
+        <button id="reset-btn">Сброс</button>
+      </div>
+    </div>
+    <script src="test.js"></script>
+  </body>
 </html>
