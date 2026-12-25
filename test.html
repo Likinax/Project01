@@ -32,17 +32,32 @@
             box-sizing: border-box;
             border: 3px solid #1a1c22;
             }
-            .input-rows{
+            .inputs-rows {
             display: flex;
             gap: 15px;
             justify-content: center;
-            border-radius: 60px;
+            color: #e0e6ed;
+            margin-bottom: 15px;
+            }
+            select, input {
+            background-color: #1a1c22;
+            color: #ffffff;
+            border: 1px solid #454c59;
+            border-radius: 6px;
+            padding: 5px 8px;
             }
             .button-rows {
             display: flex;
             gap: 15px;
             justify-content: center;
             border-radius: 15px;
+            }
+            #telemetry {
+            text-align: center;
+            color: #a1bdb8;
+            font-family: monospace;
+            font-size: 16px;
+            margin-bottom: 15px;
             }
             .inputGroop {
             display: flex;
@@ -65,12 +80,19 @@
         <div id="rocket"> </div>
 
         <div id = "panel">
+            <div class="inputGroop">
+                <label for="envSelect">Среда:</label>
+                <select id="envSelect">
+                    <option value="space">Космос (вакуум)</option>
+                    <option value="earth">Земля (атмосфера)</option>
+                </select>
+            </div>
             <div class="inputs-rows">
                 <div class ="inputGroop">
                     <label for="RocketMass"> Масса ракеты (кг):</label>
                     <input type="number" id="RocketMass" value="100" min="1">
                 </div>
-
+                
                 <div class ="inputGroop">
                     <label for="FuelMass"> Масса топлива (кг):</label>
                     <input type="number" id="FuelMass" value="150" min="0">
@@ -81,7 +103,9 @@
                     <input type="number" id="exhaustSpeed" value="400" min="1">
                 </div>
             </div>
-
+            <div id="telemetry">
+            Скорость: <span id="speedDisplay">0.0</span> м/с | Топливо: <span id="fuelDisplay">150</span> кг
+            </div>
                 <div class="button-rows">
                     <button id="start-btn"> Запуск </button>
                     <button id="reset-btn"> Сброс </button>

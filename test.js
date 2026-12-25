@@ -3,6 +3,10 @@ const rocket = document.getElementById("rocket");
 const startBtn = document.getElementById("start-btn");
 const resetBtn= document.getElementById("reset-btn");
 
+const envSelect = document.getElementById("envSelect");
+const speedDisplay = document.getElementById("speedDisplay");
+const fuelDisplay = document.getElementById("fuelDisplay");
+
 const rocketInput = document.getElementById("RocketMass");
 const fuelInput = document.getElementById("FuelMass");
 const speedInput = document.getElementById("exhaustSpeed")
@@ -17,6 +21,14 @@ let posX = 0;
 let speed = 0;
 let LastTime = null;
 let animationId = null;
+
+envSelect.addEventListener("change", () => {
+    if (envSelect.value === "space") {
+        document.body.style.backgroundColor = "#100f21"; // Космос
+    } else {
+        document.body.style.backgroundColor = "#1e3c58"; // Атмосфера Земли
+    }
+});
 
 function animate (curTime){
     if (!LastTime) LastTime = curTime;
