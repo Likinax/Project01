@@ -52,6 +52,32 @@ function checkCollision(m1) {
         speed2 = newSpeed2;
     }
 }
+function checkWallCollisions() {
+    const screenWidth = window.innerWidth;
+
+    const rocketLeftPx = rocketStartPx + (posX1 * scale);
+    const rocketRightPx = rocketLeftPx + rocketWidthPx;
+
+    if (rocketLeftPx <= 0) {
+        posX1 = -rocketStartPx / scale;
+        speed1 = -speed1;
+    }
+    else if (rocketRightPx >= screenWidth) {
+        posX1 = (screenWidth - rocketWidthPx - rocketStartPx) / scale;
+        speed1 = -speed1;
+    }
+
+    const targetLeftPx = targetStartPx + (posX2 * scale);
+    const targetRightPx = targetLeftPx + targetWidthPx;
+    if (targetLeftPx <= 0) {
+        posX2 = -targetStartPx / scale;
+        speed2 = -speed2;
+    }
+    else if (targetRightPx >= screenWidth) {
+        posX2 = (screenWidth - targetWidthPx - targetStartPx) / scale;
+        speed2 = -speed2;
+    }
+}
 
 function animate(curTime) {
     if (!LastTime) LastTime = curTime;
@@ -79,6 +105,8 @@ function animate(curTime) {
     posX1 += speed1 * dt;
     posX2 += speed2 * dt;
 
+    checkWallCollisions();
+
     rocket.style.transform = `translateX(${posX1 * scale}px)`;
     target.style.transform = `translateX(${posX2 * scale}px)`;
 
@@ -86,32 +114,6 @@ function animate(curTime) {
     fuelDisplay.textContent = FuelMass.toFixed(1);
 
     animationId = requestAnimationFrame(animate);
-}
-function checkWallCollisions() {
-    const screenWidth = window.innerWidth;
-
-    const rocketLeftPx = rocketStartPx + (posX1 * scale);
-    const rocketRightPx = rocketLeftPx + rocketWidthPx;
-
-    if (rocketLeftPx <= 0) {
-        posX1 = -rocketStartPx / scale;
-        speed1 = -speed1;
-    }
-    else if (rocketRightPx >= screenWidth) {
-        posX1 = (screenWidth - rocketWidthPx - rocketStartPx) / scale;
-        speed1 = -speed1;
-    }
-
-    const targetLeftPx = targetStartPx + (posX2 * scale);
-    const targetRightPx = targetLeftPx + targetWidthPx;
-    if (targetLeftPx <= 0) {
-        posX2 = -targetStartPx / scale;
-        speed2 = -speed2;
-    }
-    else if (targetRightPx >= screenWidth) {
-        posX2 = (screenWidth - targetWidthPx - targetStartPx) / scale;
-        speed2 = -speed2;
-    }
 }
 
 
