@@ -22,6 +22,15 @@
             top: 300px;
             left: 200px;
             }
+            #target {
+            width: 50px;
+            height: 50px;
+            background-color: #e06c75; 
+            border-radius: 50%;
+            position: absolute;
+            top: 288px;
+            left: 550px;
+            }
             #panel {
             position: fixed;
             bottom: 0;
@@ -87,6 +96,7 @@
     <body>
 
         <div id="rocket"> </div>
+        <div id="target"></div>
 
         <div id = "panel">
             <div class="inputGroop">
@@ -101,7 +111,11 @@
                     <label for="RocketMass"> Масса ракеты (кг):</label>
                     <input type="number" id="RocketMass" value="100" min="1">
                 </div>
-                
+                <div class="inputGroop">
+                    <label for="targetMass">Масса мишени (кг):</label>
+                    <input type="number" id="targetMass" value="150" min="1">
+                </div>
+
                 <div class ="inputGroop">
                     <label for="FuelMass"> Масса топлива (кг):</label>
                     <input type="number" id="FuelMass" value="150" min="0">
